@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Order #{{ order.id }}</h2>
+<p>Status: {{ order.status|title }}</p>
+<p>Payment: {{ order.payment_status|title }}</p>
+
+<h3>Items</h3>
+<ul>
+  {% for item in order.items.all %}
+    <li>{{ item.product.name }} — {{ item.quantity }} × ${{ item.price }} = ${{ item.get_subtotal }}</li>
+  {% endfor %}
+</ul>
+
+<p>Total: ${{ order.get_total }}</p>
+
+<h3>Shipping</h3>
+<p>{{ order.shipping.full_name }}</p>
+<p>{{ order.shipping.address }}, {{ order.shipping.city }} {{ order.shipping.postal_code }}</p>
+<p>Phone: {{ order.shipping.phone }}</p>
+
+{% if order.tracking_number %}
+  <p>Tracking: {{ order.tracking_number }}</p>
+  <a href="{% url 'order:tracking' %}?t={{ order.tracking_number }}" target="_blank" class="btn">Track this order</a>
+{% endif %}
+
+{% if order.invoice %}
+  <p><a href="{{ order.invoice.url }}" class="btn">Download Invoice (PDF)</a></p>
+{% endif %}
+{% endblock %}

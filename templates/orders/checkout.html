@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<div class="checkout">
+  <h2>Checkout</h2>
+  <div class="checkout-grid">
+    <div class="checkout-left">
+      <form method="post">
+        {% csrf_token %}
+        <h3>Shipping Information</h3>
+        {{ ship_form.as_p }}
+
+        <h3>Payment</h3>
+        {{ pay_form.as_p }}
+
+        <button type="submit" class="btn">Continue to Payment</button>
+      </form>
+    </div>
+
+    <aside class="checkout-right">
+      <h3>Order Summary</h3>
+      <ul>
+        {% for item in cart %}
+          <li>{{ item.product.name }} x{{ item.quantity }} — ₦{{ item.total_price }}</li>
+        {% endfor %}
+      </ul>
+      <p><strong>Total: ₦{{ cart.get_total_price }}</strong></p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

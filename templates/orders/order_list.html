@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<div class="orders-page">
+    <h2>My Orders</h2>
+
+    {% if orders %}
+    <ul class="order-list">
+        {% for order in orders %}
+        <li>
+            <a href="{% url 'order:order_detail' order.id %}">
+              Order #{{ order.id }} — {{ order.status|title }}  
+              ({{ order.created_at|date:"M d, Y H:i" }})
+              — ${{ order.total_price }}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <p>You have no orders yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

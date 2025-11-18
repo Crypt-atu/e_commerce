@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profile - E-Shop{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+  <div class="profile-card">
+    
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="profile-avatar">
+        {% if user.profile.image %}
+          <img src="{{ user.profile.image.url }}" alt="Profile Picture">
+        {% else %}
+          <img src="{% static 'images/default-avatar.png' %}" alt="Default Avatar">
+        {% endif %}
+      </div>
+      <h2>{{ user.username|capfirst }}</h2>
+      <p class="email">{{ user.email }}</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- User Details -->
+    <div class="profile-info">
+      <p><strong>Date Joined:</strong> {{ user.date_joined|date:"F j, Y" }}</p>
+      <p><strong>Last Login:</strong> {{ user.last_login|date:"F j, Y, g:i A" }}</p>
+      <p><strong>Account Status:</strong> 
+        {% if user.is_active %}
+          <span class="status active">Active</span>
+        {% else %}
+          <span class="status inactive">Inactive</span>
+        {% endif %}
+      </p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Update Form -->
+    <form method="post" enctype="multipart/form-data" action="{% url 'accounts:profile' %}">
+      {% csrf_token %}
+      {% if messages %}
+        <div class="form-errors">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="id_email">Update Email</label>
+        <input type="email" name="email" id="id_email" value="{{ user.email }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="id_password">Change Password</label>
+        <input type="password" name="password" id="id_password" placeholder="Enter new password">
+      </div>
+
+      <div class="form-group">
+        <label for="id_image">Update Profile Picture</label>
+        <input type="file" name="image" id="id_image" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn">Save Changes</button>
+    </form>
+
+    <div class="profile-footer">
+      <a href="{% url 'accounts:logout' %}" class="logout-link">Logout</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

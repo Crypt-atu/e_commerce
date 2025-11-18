@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Order Tracking</h2>
+<form method="get">
+  <input type="text" name="t" placeholder="Enter tracking number" value="{{ request.GET.t }}">
+  <button class="btn">Track</button>
+</form>
+
+{% if order %}
+  <h3>Order #{{ order.id }}</h3>
+  <p>Status: {{ order.status|title }}</p>
+  <p>Placed: {{ order.created_at|date:"F j, Y" }}</p>
+  <h4>Items</h4>
+  <ul>
+    {% for item in order.items.all %}
+      <li>{{ item.product.name }} x{{ item.quantity }}</li>
+    {% endfor %}
+  </ul>
+  <p>Shipping to: {{ order.shipping.full_name }}, {{ order.shipping.city }}</p>
+{% elif request.GET.t %}
+  <p>No order found with that tracking number.</p>
+{% endif %}
+{% endblock %}

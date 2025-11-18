@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}AGL Stores{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <script defer src="{% static 'js/scripts.js' %}"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo_div">
+        <img src="{% static 'images/logo.jpg' %}" alt="">
+        <a href="/" class="logo">AGL STORE</a>
+      </div>
+      <nav>
+        <a href="{% url 'overview:home' %}">Home</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'catalog:product_list' %}">Shop</a>
+         {% endif %}
+        <a href="{% url 'overview:about' %}">About</a>
+        <a href="{% url 'overview:contact' %}">Contact</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}">Profile</a>
+          <a href="{% url 'accounts:logout' %}">Logout</a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}">Login</a>
+          <a href="{% url 'accounts:register' %}">Register</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Aleshibibel Global Limited. All rights reserved.</p>
+  </footer>
+</body>
+</html>

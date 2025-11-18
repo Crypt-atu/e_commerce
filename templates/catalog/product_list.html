@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Products - E-Shop{% endblock %}
+
+{% block content %}
+<div class="product-list-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Our Products</h1>
+    <p>Browse through our collection of high-quality items.</p>
+  </div>
+
+  <!-- Filter/Search Section -->
+  <div class="filter-bar">
+    <form method="get" class="search-form">
+      <input type="text" name="q" placeholder="Search for products..." value="{{ request.GET.q }}">
+      <button type="submit" class="btn small-btn">Search</button>
+    </form>
+
+    <div class="category-filter">
+      <label for="category">Filter by Category:</label>
+      <select id="category" name="category" onchange="this.form.submit()">
+        <option value="">All</option>
+        {% for category in categories %}
+          <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="product-grid">
+    {% if products %}
+      {% for product in products %}
+        <div class="product-card">
+          <a href="{% url 'catalog:product_detail' product.slug %}">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          </a>
+          <div class="product-info">
+            <h3>{{ product.name }}</h3>
+            <p class="price">${{ product.price }}</p>
+            <a href="{% url 'catalog:product_detail' product.slug %}" class="btn small-btn">View Details</a>
+            <a href="{% url 'cart:cart_add' product.id %}" class="btn small-btn secondary-btn">Add to Cart</a>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-products">No products found. Try adjusting your search or filters.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

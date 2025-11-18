@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - AGL Stores{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create Your Account</h2>
+    <form method="post" action="{% url 'accounts:register' %}">
+      {% csrf_token %}
+      {% if form.errors %}
+        <div class="form-errors">
+          <p>There was an error with your submission. Please check your input.</p>
+        </div>
+      {% endif %}
+      
+      {{form}}
+    
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="{% url 'accounts:login' %}">Login here</a>.
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Reviews — {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="reviews-page">
+
+    <h2>Reviews for {{ product.name }}</h2>
+
+    <a href="{% url 'reviews:review_form' product.id %}" class="btn">Write a Review</a>
+
+    {% if reviews %}
+        <div class="reviews-container">
+            {% for review in reviews %}
+                <div class="review-card">
+                    <h3>{{ review.title }}</h3>
+                    <p class="rating">{{ review.rating_stars }}</p>
+                    <p>{{ review.comment }}</p>
+
+                    {% if review.image %}
+                        <img src="{{ review.image.url }}" class="review-img">
+                    {% endif %}
+
+                    <small>
+                        By {{ review.user.username }} — {{ review.created_at|date:"M d, Y" }}
+                    </small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No reviews yet. Be the first to write one!</p>
+    {% endif %}
+
+</div>
+{% endblock %}

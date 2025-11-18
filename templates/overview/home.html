@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Welcome to AGL STORE{% endblock %}
+
+{% block content %}
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to <span class="highlight">AGL STORE</span></h1>
+        <p>At Aleshibibel Global Limited, we craft everyday essentials that bring nature’s 
+        goodness into your home and kitchen. From our gentle liquid soaps that care for your skin and surfaces, to aromatic teas and authentic hand-blended spices.</p>
+        <a href="{% url 'catalog:product_list' %}" class="btn hero-btn">Shop Now</a>
+    </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories">
+    <h2>Shop by Category</h2>
+    <div class="category-grid">
+        <div class="category-card">
+        <img src="{% static 'images/tea cup.jpg' %}" alt="Spices">
+        <h3>Spices</h3>
+        </div>
+        <div class="category-card">
+        <img src="{% static 'images/tea cup.jpg' %}" alt="Teas">
+        <h3>Teas</h3>
+        </div>
+        <div class="category-card">
+        <img src="{% static 'images/tea cup.jpg' %}" alt="Liquid Soap">
+        <h3>Liquid Soap</h3>
+        </div>
+    </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+        <div class="product-card">
+        <img src="{% static 'images/tea cup.jpg' %}" alt="Product 1">
+        <h3>Carribean Tea</h3>
+        <p>₦1,500</p>
+        <a href="{% url 'catalog:product_list' %}" class="btn small-btn">View</a>
+        </div>
+        <div class="product-card">
+        <img src="{% static 'images/tea cup.jpg' %}" alt="Product 2">
+        <h3>Jellof Spices</h3>
+        <p>₦3,000</p>
+        <a href="{% url 'catalog:product_list' %}" class="btn small-btn">View</a>
+        </div>
+        <div class="product-card">
+        <img src="{% static 'images/tea cup.jpg' %}" alt="Product 3">
+        <h3>Liquid Wash</h3>
+        <p>₦5,000</p>
+        <a href="{% url 'catalog:product_list' %}" class="btn small-btn">View</a>
+        </div>
+    </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+    <h2>Join Our Newsletter</h2>
+    <p>Subscribe to get updates on new arrivals and special offers.</p>
+    <form class="newsletter-form" method="post">
+        {% csrf_token %}
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <button type="submit" class="btn">Subscribe</button>
+    </form>
+    </section>
+</body>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - AGL STORE{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="about-hero-content">
+    <h1>About <span class="highlight">AGL STORE</span></h1>
+    <p>We’re passionate about delivering the best products at the best prices — with a smile and zero hassle.</p>
+  </div>
+</section>
+
+<section class="about-mission">
+  <div class="container">
+    <h2>Our Mission</h2>
+    <p>
+      At AGL Stores, our mission is simple: to connect people with products that brings a healthy and comfortable life. 
+      We believe shopping should be effortless, exciting, and trustworthy. 
+      we bring quality Products straight to your fingertips.
+    </p>
+  </div>
+</section>
+
+<section class="about-values">
+  <div class="container">
+    <h2>Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <img src="{% static 'images/about/value_quality.jpg' %}" alt="Quality">
+        <h3>Quality</h3>
+        <p>Every product in our catalog is carefully curated and verified for quality and reliability.</p>
+      </div>
+      <div class="value-card">
+        <img src="{% static 'images/about/value_trust.jpg' %}" alt="Trust">
+        <h3>Trust</h3>
+        <p>We value our customers’ confidence — your satisfaction drives everything we do.</p>
+      </div>
+      <div class="value-card">
+        <img src="{% static 'images/about/value_innovation.png' %}" alt="Innovation">
+        <h3>Innovation</h3>
+        <p>We constantly explore new ideas and trends to keep your experience fresh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-team">
+  <div class="container">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="{% static 'images/team/ceo.jpg' %}" alt="Team Member 1">
+        <h3>Mrs. Aleken Maria</h3>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="team-member">
+        <img src="{% static 'images/team/cto.webp' %}" alt="Team Member 2">
+        <h3>Aleken Triumph</h3>
+        <p>Head of Technologies</p>
+      </div>
+      <div class="team-member">
+        <img src="{% static 'images/team/cfo.jpg' %}" alt="Team Member 3">
+        <h3>Aleken Delight</h3>
+        <p>Customer Experience Lead</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-cta">
+  <div class="cta-content">
+    <h2>Join Our Community</h2>
+    <p>We’re more than a store — we’re a family of happy shoppers and creators. Join us today and see the difference!</p>
+    <a href="{% url 'accounts:register' %}" class="btn">Create an Account</a>
+  </div>
+</section>
+{% endblock %}

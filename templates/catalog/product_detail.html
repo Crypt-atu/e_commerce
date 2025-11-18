@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - E-Shop{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+  <!-- Product Display Section -->
+  <div class="product-main">
+    <div class="product-image">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    </div>
+
+    <div class="product-info">
+      <h1>{{ product.name }}</h1>
+      <p class="product-category">Category: {{ product.category.name }}</p>
+      <p class="product-price">₦{{ product.price }}</p>
+      <p class="product-description">{{ product.description }}</p>
+
+      <!-- Add to Cart Form -->
+      <form method="post" action="{% url 'cart:cart_add' product.id %}">
+        {% csrf_token %}
+        <div class="quantity">
+          <label for="quantity">Quantity:</label>
+          <input type="number" name="quantity" id="quantity" min="1" value="1">
+        </div>
+        <button type="submit" class="btn add-btn">Add to Cart</button>
+      </form>
+
+      <!-- Wishlist Option -->
+      <a href="#" class="wishlist-link">❤️ Add to Wishlist</a>
+    </div>
+  </div>
+
+  <!-- Product Details Tabs -->
+  <div class="product-details-tabs">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 'description')">Description</button>
+      <button class="tab-btn" onclick="openTab(event, 'reviews')">Reviews</button>
+    </div>
+
+    <div id="description" class="tab-content active">
+      <h3>Product Description</h3>
+      <p></p>
+    </div>
+
+    <div id="reviews" class="tab-content">
+      <h3>Customer Reviews</h3>
+      {% if reviews %}
+        {% for review in reviews %}
+          <div class="review-card">
+            <p><strong>{{ review.user.username }}</strong> - {{ review.rating }}/5</p>
+            <p>{{ review.comment }}</p>
+            <small>{{ review.created_at|date:"F j, Y" }}</small>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>No reviews yet. Be the first to review this product!</p>
+      {% endif %}
+
+      <!-- Add Review Form -->
+      {% if user.is_authenticated %}
+        <form method="post" action="" class="review-form">
+          {% csrf_token %}
+          <label for="rating">Rating:</label>
+          <select name="rating" id="rating" required>
+            <option value="">Select</option>
+            {% for i in "12345" %}
+              <option value="{{ i }}">{{ i }}</option>
+            {% endfor %}
+          </select>
+
+          <label for="comment">Comment:</label>
+          <textarea name="comment" id="comment" rows="3" placeholder="Write your review..." required></textarea>
+
+          <button type="submit" class="btn small-btn">Submit Review</button>
+        </form>
+      {% else %}
+        <p><a href="{% url 'accounts:login' %}">Login</a> to leave a review.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
